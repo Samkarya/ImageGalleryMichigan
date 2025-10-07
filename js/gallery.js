@@ -1,29 +1,25 @@
-/*Name this external file gallery.js*/
-
-function upDate(previewPic){
- /* In this function you should 
-    1) change the url for the background image of the div with the id = "image" 
-    to the source file of the preview image
-    
-    2) Change the text  of the div with the id = "image" 
-    to the alt text of the preview image 
-    */
+// Function to update the main image display
+function upDate(previewPic) {
     let galDiv = document.getElementById('image');
-    // console.log(galDiv.style, previewPic.src, previewPic.alt);
     galDiv.style.backgroundImage = "url('" + previewPic.src + "')";
     galDiv.innerHTML = previewPic.alt;
 }
 
-function unDo(){
-        /* In this function you should 
-    1) Update the url for the background image of the div with the id = "image" 
-    back to the orginal-image.  You can use the css code to see what that original URL was
-
-    2) Change the text  of the div with the id = "image" 
-    back to the original text.  You can use the html code to see what that original text was
-    */
+// Function to reset the main image display
+function unDo() {
     let galDiv = document.getElementById('image');
     galDiv.style.backgroundImage = "url('')";
     galDiv.innerHTML = 'Hover over an image below to display here.';
+}
+
+// Function to add tabindex to all preview images
+function addTabIndex() {
+    console.log('Page loaded - adding tabindex attributes');
     
+    let previewImages = document.querySelectorAll('.preview');
+    
+    for (let i = 0; i < previewImages.length; i++) {
+        previewImages[i].setAttribute('tabindex', '0');
+        console.log('Added tabindex to image ' + (i + 1));
+    }
 }
